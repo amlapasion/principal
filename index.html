@@ -19,94 +19,116 @@
             font-family: Arial, sans-serif;
             background: linear-gradient(135deg, #10111a, #20243a);
             color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 30px;
+            padding: 60px 30px;
         }
 
         .container {
             width: 100%;
-            max-width: 1100px;
-            text-align: center;
+            max-width: 1400px;
+            margin: 0 auto;
         }
 
         .header {
-            margin-bottom: 55px;
+            text-align: center;
+            margin-bottom: 45px;
         }
 
         .header h1 {
-            font-size: clamp(32px, 5vw, 48px);
-            margin-bottom: 15px;
+            font-size: clamp(32px, 5vw, 46px);
+            margin-bottom: 12px;
         }
 
         .header p {
             color: #aeb3c5;
-            font-size: 17px;
+            font-size: 16px;
         }
 
         .projects {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
         }
 
         .project {
-            background: rgba(255,255,255,0.06);
-            border: 1px solid rgba(255,255,255,0.12);
-            border-radius: 20px;
-            padding: 40px 25px;
-            transition: 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.10);
+            border-radius: 12px;
+            padding: 28px 35px;
+            transition: 0.2s ease;
         }
 
         .project:hover {
-            transform: translateY(-8px);
-            background: rgba(255,255,255,0.11);
+            background: rgba(255,255,255,0.09);
             border-color: #777bff;
         }
 
-        .icon {
-            font-size: 48px;
-            margin-bottom: 25px;
+        .project-info {
+            flex: 1;
         }
 
         .project h2 {
-            font-size: 23px;
-            margin-bottom: 15px;
+            font-size: 21px;
+            margin-bottom: 8px;
         }
 
         .project p {
             color: #aeb3c5;
+            font-size: 15px;
             line-height: 1.6;
-            min-height: 75px;
-            margin-bottom: 25px;
         }
 
         .button {
             display: inline-block;
             text-decoration: none;
+            text-align: center;
             color: white;
             background: linear-gradient(135deg, #625cff, #8b65e8);
-            padding: 13px 28px;
-            border-radius: 10px;
+            padding: 12px 30px;
+            min-width: 130px;
+            border-radius: 8px;
+            font-size: 14px;
             font-weight: bold;
-            transition: 0.2s;
+            transition: 0.2s ease;
+            flex-shrink: 0;
         }
 
         .button:hover {
             filter: brightness(1.2);
-            transform: scale(1.04);
         }
 
         footer {
-            margin-top: 55px;
+            text-align: center;
+            margin-top: 40px;
             color: #777e95;
             font-size: 13px;
         }
 
-        @media (max-width: 650px) {
+        @media (max-width: 600px) {
+            body {
+                padding: 35px 15px;
+            }
+
             .header {
-                margin-bottom: 35px;
+                margin-bottom: 30px;
+            }
+
+            .project {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 18px;
+                padding: 22px;
+            }
+
+            .project h2 {
+                font-size: 19px;
+            }
+
+            .button {
+                width: 100%;
             }
         }
     </style>
@@ -118,16 +140,18 @@
 
         <header class="header">
             <h1>Mis proyectos</h1>
-            <p>Bienvenido. Selecciona la aplicación que quieres utilizar.</p>
+            <p>Selecciona la aplicación que quieres utilizar.</p>
         </header>
 
         <section class="projects">
 
             <!-- YO AMO PEDEFE -->
             <article class="project">
-                <div class="icon">📄</div>
-                <h2>YO AMO PEDEFE</h2>
-                <p>Herramientas para trabajar con documentos PDF, firmar, editar, girar, comprimir y mucho más.</p>
+                <div class="project-info">
+                    <h2>YO AMO PEDEFE</h2>
+                    <p>Herramientas para trabajar con documentos PDF, firmar, editar y gestionar archivos.</p>
+                </div>
+
                 <a class="button"
                    href="https://amlapasion.github.io/yoamopedefe/"
                    target="_blank"
@@ -138,9 +162,11 @@
 
             <!-- MI CODIGO CUERRE -->
             <article class="project">
-                <div class="icon">💻</div>
-                <h2>Mi codigo CUERRE</h2>
-                <p>Crea tus códigos QR de cualquier web.</p>
+                <div class="project-info">
+                    <h2>Mi codigo CUERRE</h2>
+                    <p>Accede a tu aplicación de consulta y gestión de códigos.</p>
+                </div>
+
                 <a class="button"
                    href="https://amlapasion.github.io/micodigocuerre/"
                    target="_blank"
@@ -151,9 +177,11 @@
 
             <!-- FOTOPEA -->
             <article class="project">
-                <div class="icon">📷</div>
-                <h2>FOTOPEA</h2>
-                <p>Edita tus fotos de forma online y quita el fondo a tus fotos.</p>
+                <div class="project-info">
+                    <h2>FOTOPEA</h2>
+                    <p>Editor online de imágenes y PDF. Edita, convierte, organiza y modifica documentos, además de extraer texto mediante OCR.</p>
+                </div>
+
                 <a class="button"
                    href="https://amlapasion.github.io/fotopea/"
                    target="_blank"
@@ -164,23 +192,13 @@
 
             <!-- EDITAFACIL -->
             <article class="project">
-                <div class="icon">✏️</div>
-                <h2>EDITAFACIL</h2>
-                <p>Editor simple de video desde el propio navegador.</p>
+                <div class="project-info">
+                    <h2>EDITAFACIL</h2>
+                    <p>Herramientas de edición y gestión de documentos.</p>
+                </div>
+
                 <a class="button"
                    href="https://amlapasion.github.io/editafacil/"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Acceder
-                </a>
-            </article>
-
-            <article class="project">
-                <i class="fa-solid fa-file-pdf"></i>
-                <h2>ALBA OFFICE</h2>
-                <p>Texto, Cálculo, Correo y PDF en una sola suite. (En desarrollo)</p>
-                <a class="button"
-                   href="https://amlapasion.github.io/albaoffice/"
                    target="_blank"
                    rel="noopener noreferrer">
                     Acceder
